@@ -350,7 +350,7 @@
       if (sec.kind === 'emoji') {
         html = `<p class="c-prompt">${esc(sec.prompt)}</p>${emojiRow(it.q, tent ? 66 : 84)}${olives}${country(it.country)}`;
       } else {
-        html = `<p class="c-prompt">${esc(sec.prompt)}</p><p class="c-word" data-fit="${tent ? 150 : 200},56"><bdi>${esc(it.q)}</bdi></p>${tent ? rule : ''}${country(it.country)}`;
+        html = `<p class="c-prompt">${esc(sec.prompt)}</p><p class="c-word" data-fit="${wordMax(it.q, tent)},48" data-ink="0.8"><bdi>${esc(it.q)}</bdi></p>${tent ? rule : ''}${country(it.country)}`;
       }
     } else if (sec.kind === 'emoji') {
       html = `<div style="opacity:.9">${emojiRow(it.q, tent ? 40 : 46)}</div>${olives}<p class="c-proverb" data-fit="${tent ? 44 : 50},28" data-wrap="1"><bdi>${esc(it.answer)}</bdi></p>`
@@ -362,13 +362,25 @@
     el.center.innerHTML = html;
     el.center.querySelectorAll('.c-emoji').forEach(fitEmoji);
     fitAll();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (el.center.isConnected) fitAll(); });
   }
+
+  // Ruqaa letters swing out past their box, so the big word gets a smaller start size and must
+  // fit inside 80% of the panel width (data-ink); two-word entries start smaller still
+  function wordMax(q, tent) {
+    const twoParts = /\s/.test(q.trim());
+    if (tent) return twoParts ? 110 : 140;
+    return twoParts ? 130 : 170;
+  }
+
+  // width of the text itself (the inline <bdi>), not of its full-width line box
+  const textWidth = (n) => Math.max(n.scrollWidth > n.clientWidth ? n.scrollWidth : 0, n.firstElementChild ? n.firstElementChild.offsetWidth : n.scrollWidth);
 
   // shrink text until it fits its box (single line first; wrapping allowed for answers)
   function fitAll() {
     const box = el.center, items = Array.from(box.querySelectorAll('[data-fit]'));
     items.forEach((n) => { const [max] = n.dataset.fit.split(',').map(Number); n.style.fontSize = max + 'px'; n.style.whiteSpace = n.dataset.wrap ? 'normal' : 'nowrap'; });
-    const over = () => box.scrollHeight > box.clientHeight + 1 || items.some((n) => n.scrollWidth > n.clientWidth + 1);
+    const over = () => box.scrollHeight > box.clientHeight + 1 || items.some((n) => textWidth(n) > n.clientWidth * (parseFloat(n.dataset.ink) || 1) + 1);
     let guard = 60;
     while (over() && guard-- > 0) {
       let changed = false;
