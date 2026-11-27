@@ -23,8 +23,12 @@ p, h1, h2 { margin: 0; }
 .ruqaa { font-family: var(--ruqaa); font-weight: 700; }
 [hidden] { display: none !important; }
 
-/* fixed 1180×820 design, scaled to fit the screen */
-#stage { position: absolute; left: 50%; top: 50%; width: 1180px; height: 820px; transform-origin: 50% 50%; overflow: hidden; background: var(--walnut); }
+/* the 1180×820 design (#frame) is scaled to the screen; #stage stretches around it so the
+   walnut lattice and the ablaq threshold fill the whole screen with no empty bars */
+#stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; background: var(--walnut) url(img/lattice.svg) repeat; }
+#frame { position: absolute; width: 1180px; height: 820px; }
+#band { position: absolute; left: 0; right: 0; bottom: 0; height: 32px;
+  background: linear-gradient(to bottom, #C9A24B 0 2px, #D6C29B 2px 4px, #1D1813 4px 22px, #D6C29B 22px 32px); }
 .screen { position: absolute; inset: 0; display: none; }
 .screen.is-active { display: block; }
 .bg { position: absolute; inset: 0; width: 1180px; height: 820px; pointer-events: none; }
@@ -45,9 +49,9 @@ p, h1, h2 { margin: 0; }
 .countries { display: flex; align-items: center; gap: 14px; font-size: 20px; font-weight: 500; color: var(--muted); margin-top: 12px; }
 .wheel-col { flex: none; position: relative; width: 560px; height: 600px; }
 .pointer { position: absolute; top: 0; left: 252px; z-index: 2; width: 56px; height: 74px; pointer-events: none; }
-.wheel-btn { position: absolute; top: 36px; left: 0; width: 560px; height: 560px; padding: 0; border: none; background: none; border-radius: 50%; }
+.wheel-btn { position: absolute; top: 36px; left: 0; width: 560px; height: 560px; padding: 0; border: none; background: none; border-radius: 50%; filter: drop-shadow(0 18px 30px rgba(0,0,0,.45)); }
 .wheel-btn:disabled { cursor: default; }
-.wheel-rot { width: 560px; height: 560px; will-change: transform; filter: drop-shadow(0 18px 30px rgba(0,0,0,.45)); }
+.wheel-rot { width: 560px; height: 560px; will-change: transform; transform: translateZ(0); backface-visibility: hidden; }
 .wheel-rot svg { display: block; }
 .seg-hl { opacity: 0; transition: opacity .25s ease; }
 .seg-hl.on { opacity: 1; animation: pulse .5s ease-in-out 3 alternate; }

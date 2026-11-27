@@ -11,7 +11,9 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="stage" aria-live="polite">
+<div id="stage">
+<div id="band" aria-hidden="true"></div>
+<div id="frame" aria-live="polite">
 
   <!-- ============ 1. Wheel screen ============ -->
   <section id="scr-wheel" class="screen is-active">
@@ -69,6 +71,7 @@
     <div class="slot-center" id="center"></div>
   </section>
 
+</div>
   <!-- staff -->
   <div id="staff-hot" class="staff-hot" aria-hidden="true"></div>
   <div id="staff" class="staff" hidden>

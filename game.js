@@ -11,7 +11,7 @@
 
   const $ = (s) => document.querySelector(s);
   const el = {
-    stage: $('#stage'), wheelScr: $('#scr-wheel'), play: $('#scr-play'),
+    stage: $('#stage'), frame: $('#frame'), wheelScr: $('#scr-wheel'), play: $('#scr-play'),
     title: $('#title'), legend: $('#legend'), countries: $('#countries'),
     spin: $('#btn-spin'), wheelBtn: $('#wheel-btn'), wheelRot: $('#wheel-rot'), pointer: $('#pointer'),
     reveal: $('#reveal'), revealTile: $('#reveal-tile'), revealTitle: $('#reveal-title'), demo: $('#demo-badge'),
@@ -211,7 +211,7 @@
   }
   function secondsLabel(s) { if (s === 60) return 'دقيقة'; if (s % 60 === 0) return `${s / 60} دقائق`; return `${toArabicDigits(s)} ثانية`; }
   const toArabicDigits = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
-  function setRotation(deg) { el.wheelRot.style.transform = `rotate(${deg}deg)`; }
+  function setRotation(deg) { el.wheelRot.style.transform = `translateZ(0) rotate(${deg}deg)`; }
 
   /* ---------------- screens ---------------- */
   function showScreen(name) {
@@ -425,8 +425,14 @@
 
   /* ---------------- scale the 1180×820 stage to the screen ---------------- */
   function fit() {
-    const s = Math.min(window.innerWidth / W, window.innerHeight / H);
-    el.stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const s = Math.min(vw / W, vh / H);
+    const sw = vw / s, sh = vh / s;                      // stage size in design pixels
+    const left = Math.round((sw - W) / 2), top = Math.round(sh - H);   // centred; bottom-aligned so the threshold sits on the floor
+    el.stage.style.width = sw + 'px'; el.stage.style.height = sh + 'px';
+    el.stage.style.transform = `scale(${s})`;
+    el.frame.style.left = left + 'px'; el.frame.style.top = top + 'px';
+    el.stage.style.backgroundPosition = `${left}px ${top}px`;  // keep the lattice in step with the scene art
   }
   window.addEventListener('resize', fit);
   window.addEventListener('orientationchange', () => setTimeout(fit, 150));
