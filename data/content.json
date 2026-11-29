@@ -1,190 +1,45 @@
 {
-  "title": "لِف العجلة",
-  "sections": [
-    {
-      "id": "dialect",
-      "title": "تحدي اللهجات",
-      "label": "لهجة",
-      "prompt": "شو يعني؟",
-      "seconds": 30,
-      "color": "#952D26",
-      "kind": "word",
-      "scene": "arch",
-      "items": [
-        {
-          "q": "دغري",
-          "answer": "مباشرة او للامام",
-          "country": "سوريا"
-        },
-        {
-          "q": "سكرتون",
-          "answer": "خزانة",
-          "country": "سوريا"
-        },
-        {
-          "q": "تفركش / تكعبل",
-          "answer": "تعثر وسقط",
-          "country": "سوريا"
-        },
-        {
-          "q": "زنگيل",
-          "answer": "غني",
-          "country": "سوريا"
-        },
-        {
-          "q": "خرط مشطي",
-          "answer": "اعجبني",
-          "country": "سوريا"
-        },
-        {
-          "q": "عرِّت",
-          "answer": "امسك",
-          "country": "سوريا"
-        },
-        {
-          "q": "طاحش",
-          "answer": "مدرعم / داخل بعجلة",
-          "country": "سوريا"
-        },
-        {
-          "q": "زعبرة",
-          "answer": "تحايل او غش",
-          "country": "لبنان"
-        },
-        {
-          "q": "انجأ",
-          "answer": "بالغصب / بالكاد",
-          "country": "لبنان"
-        },
-        {
-          "q": "سائبت",
-          "answer": "صادفت / صارت بالصدفه",
-          "country": "لبنان"
-        },
-        {
-          "q": "تشتش",
-          "answer": "تبلل / تعبى مي",
-          "country": "لبنان"
-        },
-        {
-          "q": "يبقبق",
-          "answer": "عم يغلي",
-          "country": "لبنان"
-        },
-        {
-          "q": "لق لق",
-          "answer": "عم ينقل حكي",
-          "country": "لبنان"
-        },
-        {
-          "q": "ينؤز",
-          "answer": "بتجسس",
-          "country": "لبنان"
-        },
-        {
-          "q": "شنتير",
-          "answer": "شخص طويل",
-          "country": "لبنان"
-        },
-        {
-          "q": "منتحس",
-          "answer": "شخص معصب بدون سبب",
-          "country": "فلسطين"
-        },
-        {
-          "q": "لِز",
-          "answer": "افسح مكان / زحّف",
-          "country": "فلسطين"
-        },
-        {
-          "q": "لِد",
-          "answer": "انظر",
-          "country": "فلسطين"
-        },
-        {
-          "q": "زقطو",
-          "answer": "مسكو",
-          "country": "فلسطين"
-        },
-        {
-          "q": "هرعيتّو",
-          "answer": "ليكو / هاهو",
-          "country": "فلسطين"
-        },
-        {
-          "q": "سحسيلة",
-          "answer": "زحليقة",
-          "country": "الأردن"
-        },
-        {
-          "q": "قرمز",
-          "answer": "قرفص",
-          "country": "الأردن"
-        },
-        {
-          "q": "كحتة",
-          "answer": "بخيل",
-          "country": "الأردن"
-        },
-        {
-          "q": "بيتخوث",
-          "answer": "بيمزح",
-          "country": "الأردن"
-        },
-        {
-          "q": "جحرني",
-          "answer": "نظر لي نظرة منزعجة",
-          "country": "الأردن"
-        }
-      ]
-    },
-    {
-      "id": "proverb",
-      "title": "خمّن المثل",
-      "label": "مَثَل",
-      "prompt": "خمّن المثل",
-      "seconds": 60,
-      "color": "#F2EADA",
-      "kind": "emoji",
-      "scene": "tent",
-      "items": [
-        {
-          "q": "🙌🙌🙌 💥 🍲",
-          "answer": "كثر الأيادي بخرّب الطبخة",
-          "meaning": "",
-          "country": ""
-        },
-        {
-          "q": "❤️ 👦  👦 ❤️ 🪨",
-          "answer": "قلبي على ابني وقلب ابني عالحجر",
-          "meaning": "",
-          "country": ""
-        },
-        {
-          "q": "📏 🛌 🦵",
-          "answer": "على قد لحافك مد رجليك",
-          "meaning": "",
-          "country": ""
-        },
-        {
-          "q": "🚪 🪚 🏚️",
-          "answer": "باب النجّار مخلّع",
-          "meaning": "",
-          "country": ""
-        },
-        {
-          "q": "🧱🧱 👂",
-          "answer": "الحيطان الها ادان",
-          "meaning": "",
-          "country": ""
-        },
-        {
-          "q": "🏠 🪟  🚫 🪨 👥",
-          "answer": "إذا بيتك من قزاز لا ترمي الناس بحجارة",
-          "meaning": "",
-          "country": ""
-        }
-      ]
-    }
+  "title": "دولاب الحكواتي",
+  "subtitle": "لفّ الدولاب، وكل لفّة رحلة على بلاد الشام",
+  "spinsPerPlayer": 3,
+  "dialect": [
+    { "q": "دغري", "answer": "على طول", "en": "Straight ahead", "country": "سوريا", "pic": "w_daghri" },
+    { "q": "تفركش", "answer": "تعثّر ووقع", "en": "Tripped over", "country": "سوريا", "pic": "w_tfarkash" },
+    { "q": "عرِّت", "answer": "امسك منيح", "en": "Hold it tight", "country": "سوريا", "pic": "w_3arrit" },
+    { "q": "يبقبق", "answer": "عم يغلي", "en": "It's boiling", "country": "لبنان", "pic": "w_ybaqbiq" },
+    { "q": "لق لق", "answer": "عم ينقل حكي", "en": "Gossiping", "country": "لبنان", "pic": "w_laqlaq" },
+    { "q": "شنتير", "answer": "شخص طويل كتير", "en": "A very tall guy", "country": "لبنان", "pic": "w_shanteer" },
+    { "q": "زعبرة", "answer": "غش وتحايل", "en": "Cheating", "country": "لبنان", "pic": "w_za3bara" },
+    { "q": "لِز", "answer": "زحّ شوي", "en": "Scoot over", "country": "فلسطين", "pic": "w_liz" },
+    { "q": "لِد", "answer": "شوف! اتطلّع", "en": "Look!", "country": "فلسطين", "pic": "w_lid" },
+    { "q": "سحسيلة", "answer": "زحليقة", "en": "A slide", "country": "الأردن", "pic": "w_sa7sileh" },
+    { "q": "كحتة", "answer": "بخيل", "en": "Stingy", "country": "الأردن", "pic": "w_ka7teh" },
+    { "q": "بيتخوث", "answer": "بيمزح", "en": "Just joking", "country": "الأردن", "pic": "w_bitkhawath" }
+  ],
+  "dialectHard": [
+    { "q": "سكرتون", "answer": "خزانة", "en": "A cupboard", "country": "سوريا" },
+    { "q": "خرط مشطي", "answer": "عجبني", "en": "I liked it", "country": "سوريا" },
+    { "q": "طاحش", "answer": "داخل بعجلة", "en": "Barging in", "country": "سوريا" },
+    { "q": "زنگيل", "answer": "غني", "en": "Rich", "country": "سوريا" },
+    { "q": "انجأ", "answer": "بالكاد", "en": "Barely", "country": "لبنان" },
+    { "q": "سائبت", "answer": "صارت بالصدفة", "en": "By chance", "country": "لبنان" },
+    { "q": "تشتش", "answer": "تبلّل", "en": "Got soaked", "country": "لبنان" },
+    { "q": "ينؤز", "answer": "بيتجسّس", "en": "Spying", "country": "لبنان" },
+    { "q": "منتحس", "answer": "معصّب بلا سبب", "en": "Grumpy for no reason", "country": "فلسطين" },
+    { "q": "زقطو", "answer": "مسكو", "en": "Catch him", "country": "فلسطين" },
+    { "q": "هرعيتّو", "answer": "هيّو، ليكو", "en": "There he is", "country": "فلسطين" },
+    { "q": "قرمز", "answer": "قرفص", "en": "Squat down", "country": "الأردن" },
+    { "q": "جحرني", "answer": "اتطلّع فيّ بزعل", "en": "Gave me a look", "country": "الأردن" }
+  ],
+  "proverbs": [
+    { "q": "الجار قبل …", "answer": "الدار", "decoys": ["الفطور", "السيارة"], "pic": "p_jar" },
+    { "q": "طنجرة و …", "answer": "لقيت غطاها", "decoys": ["انكسرت", "ضاعت"], "pic": "p_tanjara" },
+    { "q": "يا رايح …", "answer": "كتّر الملايح", "decoys": ["سكّر الباب", "جيب معك كعك"], "pic": "p_yaraye7" },
+    { "q": "كتر الأيادي …", "answer": "بتخرّب الطبخة", "decoys": ["بتسرّع الشغل", "بتشبّع الكل"], "pic": "p_aydi" },
+    { "q": "على قدّ لحافك …", "answer": "مدّ رجليك", "decoys": ["نام بكّير", "اشتري غيره"], "pic": "p_le7af" },
+    { "q": "باب النجّار …", "answer": "مخلّع", "decoys": ["مزخرف", "مسكّر"], "pic": "p_najjar" },
+    { "q": "الحيطان …", "answer": "إلها آدان", "decoys": ["إلها شبابيك", "بتسندك"], "pic": "p_7eetan" },
+    { "q": "قلبي على ابني …", "answer": "وقلب ابني عالحجر", "decoys": ["وقلب ابني عليّ", "وابني بالمدرسة"], "pic": "p_albi" },
+    { "q": "إذا بيتك من قزاز …", "answer": "لا ترمي الناس بحجارة", "decoys": ["لا تفتح الشباك", "نظّفه كل يوم"], "pic": "p_qzaz" }
   ]
 }

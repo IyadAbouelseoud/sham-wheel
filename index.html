@@ -4,90 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#2B1B12">
-<title>لِف العجلة</title>
-<link rel="preload" href="fonts/aref-ruqaa-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#242221">
+<title>دولاب الحكواتي · بلاد الشام</title>
+<link rel="preload" href="fonts/elmessiri.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/readex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
-<div id="stage">
-<div id="band" aria-hidden="true"></div>
-<div id="frame" aria-live="polite">
+<div id="backdrop" aria-hidden="true"></div>
+<div id="stage" class="L">
+  <img id="bg" src="img/bg_wall.webp" alt="">
+  <img id="valance" src="img/valance.webp" alt="">
 
-  <!-- ============ 1. Wheel screen ============ -->
-  <section id="scr-wheel" class="screen is-active">
-    <img class="bg" src="img/bg-wall.svg" alt="">
-    <div class="wheel-layout">
-      <div class="intro">
-        <p class="eyebrow">بوث بلاد الشام في اليوم الثقافي</p>
-        <h1 id="title" class="ruqaa">لِف العجلة</h1>
-        <p class="lead">لِف، ووين ما توقف جاوب على سؤال واحد من لهجات وأمثال بلاد الشام.</p>
-        <ul id="legend" class="legend"></ul>
-        <button id="btn-spin" class="btn-brass ruqaa" type="button" disabled>لِف</button>
-        <p class="countries" id="countries"></p>
-      </div>
-      <div class="wheel-col">
-        <div class="pointer" id="pointer"></div>
-        <button id="wheel-btn" class="wheel-btn" type="button" aria-label="لِف العجلة" disabled>
-          <div id="wheel-rot" class="wheel-rot"></div>
-        </button>
-      </div>
-    </div>
-    <div id="reveal" class="reveal" hidden>
-      <div class="reveal-card"><span id="reveal-tile"></span><span id="reveal-title" class="ruqaa"></span></div>
-    </div>
-    <p id="demo-badge" class="demo-badge" hidden>DEMO</p>
-  </section>
+  <!-- title block -->
+  <header id="head">
+    <p class="eyebrow">بلاد الشام · نوافذ حول العالم</p>
+    <h1 id="title">دولاب الحكواتي</h1>
+    <p class="en-title">The Storyteller's Wheel</p>
+  </header>
 
-  <!-- ============ 2. Question / answer screen ============ -->
-  <section id="scr-play" class="screen" data-scene="arch" data-phase="question">
-    <img class="bg scene-arch" src="img/scene-arch.svg" alt="">
-    <img class="bg scene-tent" src="img/scene-tent.svg" alt="">
-    <img class="bg confetti scene-arch" src="img/confetti-arch.svg" alt="">
-    <img class="bg confetti scene-tent" src="img/confetti-tent.svg" alt="">
+  <!-- wheel -->
+  <div id="wheel-wrap">
+    <svg id="wheel" viewBox="-500 -500 1000 1000" aria-label="الدولاب"></svg>
+    <img id="pointer" src="img/brass_pointer.webp" alt="">
+    <button id="wheel-hit" type="button" aria-label="لفّ الدولاب"></button>
+  </div>
 
-    <!-- section name (question) -->
-    <div class="slot-section"><span class="sec-tile"></span><div><p class="sec-title"></p><p class="sec-time"></p></div></div>
-    <!-- verdict (answer, correct only) -->
-    <p class="slot-verdict ruqaa">صح!</p>
+  <!-- host -->
+  <div id="host" class="char"><img id="host-img" src="img/hak_beckon.webp" alt=""><div id="host-bubble" class="bubble"><b>تعا لفّ!</b><i>Come spin!</i></div></div>
 
-    <!-- timer + host controls (question) -->
-    <div class="slot-timer" id="timer">
-      <svg viewBox="0 0 112 112" aria-hidden="true"><circle class="t-track" cx="56" cy="56" r="44"/><circle class="t-bar" cx="56" cy="56" r="44" transform="rotate(-90 56 56)"/></svg>
-      <span class="t-num" id="timer-num">30</span>
-    </div>
-    <div class="slot-host" aria-label="أزرار الهوست">
-      <div class="host-row">
-        <button type="button" class="btn-ok" id="btn-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>صح</button>
-        <button type="button" class="btn-no" id="btn-no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>غلط</button>
-      </div>
-      <button type="button" class="btn-skip" id="btn-skip">تخطّي السؤال</button>
-    </div>
-    <!-- new player (answer) -->
-    <div class="slot-next"><button type="button" class="btn-brass ruqaa" id="btn-next">لاعب جديد</button></div>
+  <!-- travel card -->
+  <aside id="travel" class="paper-card">
+    <p class="tc-h">بطاقة الرحلة <i>Travel card</i></p>
+    <div id="slots"></div>
+  </aside>
 
-    <!-- centre panel -->
-    <div class="slot-center" id="center"></div>
-  </section>
+  <button id="btn-spin" class="btn-brass" type="button" disabled><b>لفّ!</b><i>Spin</i></button>
 
+  <!-- question / reveal panel -->
+  <div id="veil" hidden></div>
+  <section id="panel" class="paper-card" hidden></section>
+
+  <!-- end -->
+  <section id="end" hidden></section>
+
+  <div id="fx"></div>
+  <p id="demo" hidden>DEMO</p>
 </div>
-  <!-- staff -->
-  <div id="staff-hot" class="staff-hot" aria-hidden="true"></div>
-  <div id="staff" class="staff" hidden>
-    <div class="staff-box">
-      <h2>لوحة الستاف</h2>
-      <label class="staff-row"><input type="checkbox" id="st-sound" checked> الصوت</label>
-      <div id="st-counts" class="staff-counts"></div>
-      <div class="staff-row">القسم الجاي:
-        <select id="st-force"><option value="">عشوائي</option></select>
-      </div>
-      <div class="staff-row"><button type="button" id="st-reset">تصفير عدم التكرار</button></div>
-      <div id="st-warn" class="staff-warn"></div>
-      <div class="staff-row"><button type="button" id="st-close">إغلاق</button></div>
-    </div>
+
+<!-- staff -->
+<div id="staff-hot" aria-hidden="true"></div>
+<div id="staff" hidden>
+  <div class="staff-box">
+    <h2>لوحة الشباب · Staff</h2>
+    <div id="st-body"></div>
+    <div class="st-row"><button type="button" id="st-close">إغلاق · Close</button></div>
   </div>
 </div>
-<script src="game.js?v=4"></script>
+<script src="game.js?v=10"></script>
 </body>
 </html>
