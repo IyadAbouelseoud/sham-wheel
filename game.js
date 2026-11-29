@@ -184,7 +184,7 @@ function renderSlots() {
 function spinBtn() {
   const b = $('#btn-spin'), n = C ? C.spinsPerPlayer : 3;
   const left = G.phase === 'attract' ? n : n - G.spins;
-  b.innerHTML = `<b>لفّ!</b><i>Spin</i><small>${G.phase === 'attract' ? `${AR(n)} لفّات · ${n} spins` : `باقي ${AR(left)} · ${left} left`}</small>`;
+  b.innerHTML = `<b>لفّ!</b><small>${G.phase === 'attract' ? `${AR(n)} لفّات · <span class="ltr">Spin ×${n}</span>` : `باقي ${AR(left)} · <span class="ltr">${left} left</span>`}</small>`;
   b.disabled = !(G.phase === 'attract' || G.phase === 'ready');
   b.classList.toggle('glow', !b.disabled);
   $('#wheel-wrap').classList.toggle('idle', G.phase === 'attract');
@@ -320,7 +320,7 @@ function openBox() {
   const stamp = nextCountry();
   const gift = giveNote ? IMG('note_' + giveNote) : IMG('stamp_' + stamp);
   const p = openPanel(`<div class="box-scene"><p class="box-title">صندوق الدنيا!<i>The peep-box!</i></p>
-    <div class="box-stage"><img class="box" id="bx" src="${IMG('box_closed')}" alt=""><img class="box-gift" id="gift" src="${gift}" alt="" style="${giveNote ? 'width:420px' : ''}"></div></div><div class="fb"></div>`);
+    <div class="box-stage"><img class="box" id="bx" src="${IMG('box_closed')}" alt=""><img class="box-gift${giveNote ? ' note' : ''}" id="gift" src="${gift}" alt=""></div></div><div class="fb"></div>`);
   const round = G.round;
   setTimeout(() => { if (round !== G.round) return; $('#bx').src = IMG('box_half'); sfx.box(); }, 700);
   setTimeout(() => { if (round !== G.round) return; $('#bx').src = IMG('box_open'); $('#gift').classList.add('out'); confetti(46); sfx.win(); host('hak_cheer', 'يا محلاه!', 'Lucky you!');
@@ -341,8 +341,8 @@ function showEnd() {
     <div class="end-char a"><img src="${IMG('hak_cheer')}" alt=""></div><div class="end-char b"><img src="${IMG('x_teta_ulu')}" alt=""></div>
     <div class="end-card paper-card"><div class="end-in">
       <p class="end-h">${k ? 'مبروك يا بطل!' : 'إنت بطل!'}<i>${k ? 'Congratulations, champ!' : 'You\'re a champ!'}</i></p>
-      ${k ? `<img class="end-note" src="${IMG('note_' + k)}" alt=""><p class="end-val">ربحت ${NOTES[k].ar}<i>You won ${NOTES[k].en}</i></p><p class="end-tip">خود مصاريك من الشباب بالجناح 💵 · Collect your booth money from the team</p>`
-        : `<p class="end-val" style="margin-top:60px">خلصت مصاري الدنيا لليوم 🙈<i>The booth money ran out today, thanks for playing!</i></p><p class="end-tip">اسأل الشباب عن مفاجأة 😉 · Ask the team for a surprise</p>`}
+      ${k ? `<img class="end-note" src="${IMG('note_' + k)}" alt=""><p class="end-val">ربحت ${NOTES[k].ar}<i>You won ${NOTES[k].en}</i></p><p class="end-tip">خود مصاريك من الشباب بالجناح 💵<i>Collect your booth money from the team</i></p>`
+        : `<p class="end-val" style="margin-top:60px">خلصت مصاري الدنيا لليوم 🙈<i>The booth money ran out today, thanks for playing!</i></p><p class="end-tip">اسأل الشباب عن مفاجأة 😉<i>Ask the team for a surprise</i></p>`}
       <button class="btn-next" id="btn-again" type="button">لاعب جديد<i>Next player</i></button></div></div>`;
   sfx.big(); confetti(90); setTimeout(() => confetti(60), 900);
   const round = G.round; $('#btn-again').onclick = () => { if (round === G.round) toAttract(); };
