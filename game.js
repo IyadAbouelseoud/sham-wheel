@@ -15,9 +15,9 @@ const store = {
 /* ---------------- layout: fixed canvas scaled to fit ---------------- */
 function layout() {
   const vw = innerWidth, vh = innerHeight;
-  const portrait = vh > vw * 1.1;
-  stage.className = portrait ? 'P' : 'L';
-  const W = portrait ? 1000 : 1600, H = portrait ? 1500 : 1000;
+  const r = vh / vw, cls = r > 1.7 ? 'M' : r > 1.1 ? 'P' : 'L';
+  stage.className = cls;
+  const W = cls === 'L' ? 1600 : 1000, H = cls === 'M' ? 2000 : cls === 'P' ? 1500 : 1000;
   const s = Math.min(vw / W, vh / H);
   stage.style.transform = `translate(${(vw - W * s) / 2}px,${(vh - H * s) / 2}px) scale(${s})`;
 }
@@ -250,7 +250,7 @@ function askDialect() {
     <div class="q-top"><div class="q-teta" id="q-teta"><img src="${IMG('teta_tell')}" alt=""></div>
       <div class="q-say"><div class="q-word"><b>${item.q}</b>${item.country ? `<span class="chip">${item.country}</span>` : ''}</div>
       <p class="q-ask">شو يعني؟<i>What does it mean? Tap a card</i></p></div></div>
-    <div class="choices">${opts.map((o, i) => `<button class="choice${textOnly ? ' textonly' : ''}" data-i="${i}" type="button">${textOnly ? '' : `<img src="${IMG(o.pic)}" alt="">`}<b>${o.answer}</b><i>${o.en || ''}</i></button>`).join('')}</div>
+    <div class="choices">${opts.map((o, i) => `<button class="choice${textOnly ? ' textonly' : ''}" data-i="${i}" type="button">${textOnly ? '' : `<img src="${IMG(o.pic)}" alt="">`}<span class="ct"><b>${o.answer}</b><i>${o.en || ''}</i></span></button>`).join('')}</div>
     <div class="fb"></div>`);
   const round = G.round;
   p.querySelectorAll('.choice').forEach(btn => btn.onclick = () => {

@@ -137,6 +137,7 @@ i{font-style:normal;direction:ltr;unicode-bidi:isolate}
 .q-ask i{display:block;font:600 italic 22px Fraunces;color:#6b5a48;margin-top:-4px}
 .choices{display:flex;justify-content:center;gap:28px;padding:16px 30px 0}
 .P .choices{gap:18px;padding:20px 16px 0}
+.choice .ct{display:flex;flex-direction:column;align-items:center}
 .choice{width:350px;border:0;padding:12px 12px 10px;border-radius:12px;background:#fffdf6;box-shadow:0 0 0 4px var(--ink),0 10px 0 rgba(43,37,32,.35);
   display:flex;flex-direction:column;align-items:center;transition:transform .2s,opacity .35s,filter .35s,box-shadow .2s}
 .P .choice{width:286px}
@@ -239,3 +240,80 @@ i{font-style:normal;direction:ltr;unicode-bidi:isolate}
 .st-small{font-size:14px;color:#666}
 #demo{position:absolute;top:10px;right:10px;background:#b0302e;color:#fff;font:700 20px Readex;padding:4px 12px;border-radius:6px;z-index:70}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
+/* ================= PHONE (tall) layout: logical 1000×2000 ================= */
+#stage.M{width:1000px;height:2000px}
+.M #bg{left:-828px;top:0;height:2000px}
+.M #head{left:70px;top:70px;width:860px;padding:22px 26px 26px}
+.M .eyebrow{font-size:34px}
+.M #title{font-size:120px;white-space:nowrap}
+.M .en-title{font-size:38px}
+.M #wheel-wrap{left:40px;top:560px;width:920px;height:920px}
+.M #pointer{width:270px;top:-100px}
+.M #host{left:-20px;top:1470px;height:510px}
+.M #host-bubble{left:250px;top:-170px}
+.M .bubble{padding:16px 30px 18px;border-width:5px}
+.M .bubble b{font-size:58px}
+.M .bubble i{font-size:30px}
+.M #travel{left:340px;top:1520px;width:640px;height:200px}
+.M .tc-h{display:none}
+.M #slots{margin-top:10px;gap:28px}
+.M .slot{width:130px;height:150px;font-size:56px}
+.M #btn-spin{left:340px;top:1760px;width:640px;height:200px}
+.M .btn-brass b{font-size:96px}
+.M .btn-brass small{font-size:36px;margin-top:10px}
+/* panel */
+.M #panel{left:20px;top:70px;width:960px;height:1860px}
+.M .q-top{height:560px;padding:30px 20px 0;gap:10px}
+.M .q-teta{height:520px}
+.M .q-word{padding:8px 50px 18px}
+.M .q-word b{font-size:150px}
+.M .chip{font-size:38px;padding:4px 26px 8px}
+.M .q-ask{font-size:70px;margin-top:22px}
+.M .q-ask i{font-size:34px}
+.M .choices{flex-direction:column;align-items:center;gap:26px;padding:24px 30px 0}
+.M .choice{width:880px;flex-direction:row;gap:28px;padding:14px;text-align:start;align-items:center}
+.M .choice img{width:330px;flex:0 0 330px}
+.M .choice b{font-size:60px;margin:0}
+.M .choice i{font-size:32px;display:block}
+.M .choice .ct{display:flex;flex-direction:column}
+.M .choice.textonly{min-height:200px;justify-content:center}
+.M .choice.textonly b{font-size:68px}
+.M .pv-wrap{flex-direction:column;height:auto;gap:24px;padding:40px 30px 0}
+.M .pv-pic{flex:none;width:860px;height:620px}
+.M .pv-label{font-size:52px}
+.M .pv-label i{font-size:32px}
+.M .pv-q{font-size:96px;margin-top:10px}
+.M .blank{min-width:240px;border-bottom-width:9px}
+.M .tiles{flex-direction:column;align-items:center;gap:26px;padding-top:30px}
+.M .tile{min-width:860px;font-size:66px;padding:26px 30px 32px}
+.M .fb{flex-direction:column-reverse;gap:16px;bottom:40px;padding:0 30px}
+.M .fb-msg{font-size:60px;max-width:900px}
+.M .fb-msg i{font-size:32px}
+.M .btn-next{font-size:64px;padding:18px 70px 24px;border-radius:60px}
+.M .btn-next i{font-size:30px}
+.M .box-scene{height:calc(100% - 330px);padding-top:50px}
+.M .box-title{font-size:100px}
+.M .box-title i{font-size:40px}
+.M .box-stage{width:900px;height:1150px;margin-top:20px}
+.M .box-stage img.box{height:58%;top:40%}
+.M .box-gift{top:20%;width:380px}
+.M .box-gift.out{transform:translate(-50%,-50%) translateY(-20px) rotate(-5deg) scale(1)}
+.M .box-gift.note{width:640px}
+/* end */
+.M .end-card{left:40px;top:330px;width:920px;height:1280px}
+.M .end-in{padding:40px 40px}
+.M .end-h{font-size:110px}
+.M .end-h i{font-size:40px}
+.M .end-note{width:800px;margin:30px 0 20px}
+.M .end-val{font-size:64px}
+.M .end-val i{font-size:32px}
+.M .end-tip{font-size:40px;margin:16px 0 30px}
+.M .end-tip i{font-size:30px}
+.M .end-char.a{left:0;top:1620px;height:370px}
+.M .end-char.b{left:700px;top:1650px;height:340px}
+.M .q-top{height:470px}.M .q-teta{height:440px}.M .q-word b{font-size:132px}.M .q-ask{font-size:62px;margin-top:14px}
+.M .choice img{width:290px;flex:0 0 290px}.M .choices{gap:22px}
+.M .end-card{top:250px;height:1430px}
+.M .end-in>*{flex-shrink:0}
+.M .end-char.a{top:1700px;height:290px}.M .end-char.b{top:1720px;height:270px}
